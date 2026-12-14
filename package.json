@@ -8,37 +8,19 @@
     "@emotion/styled": "^11.11.0",
     "@mui/icons-material": "^5.14.18",
     "@mui/material": "^5.14.15",
-    "@testing-library/jest-dom": "^5.17.0",
-    "@testing-library/react": "^13.4.0",
-    "@testing-library/user-event": "^13.5.0",
-    "@types/jest": "^27.5.2",
-    "@types/node": "^16.18.59",
-    "@types/react": "^18.2.32",
-    "@types/react-dom": "^18.2.14",
-    "@types/react-router-dom": "^5.3.3",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-player": "^2.16.0",
-    "react-router-dom": "^6.30.3",
-    "react-scripts": "5.0.1",
+    "react-router-dom": "^7.18.3",
     "react-slick": "^0.29.0",
-    "slick-carousel": "^1.8.1",
-    "typescript": "^4.9.5",
-    "web-vitals": "^2.1.4"
+    "slick-carousel": "^1.8.1"
   },
   "scripts": {
-    "start": "react-scripts start",
+    "start": "vite",
+    "build": "tsc --noEmit && vite build",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d build",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject"
-  },
-  "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
-    ]
+    "test": "vitest run"
   },
   "browserslist": {
     "production": [
@@ -53,7 +35,17 @@
     ]
   },
   "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^22",
+    "@types/react": "^18.2.32",
+    "@types/react-dom": "^18.2.14",
     "@types/react-slick": "^0.23.11",
-    "gh-pages": "^6.1.0"
+    "gh-pages": "^6",
+    "jsdom": "^29",
+    "typescript": "^5.9",
+    "vite": "^8",
+    "vitest": "^4"
   }
 }

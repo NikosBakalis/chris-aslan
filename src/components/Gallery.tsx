@@ -13,18 +13,16 @@ interface GalleryProps {
 const Gallery: React.FC<GalleryProps> = ({ images, link }) => {
   const settings = {
     dots: true,
-    infinite: true,
+    infinite: (images?.length ?? 0) > 1,
     speed: 500,
     slidesToShow: 1,
     slidesToScroll: 1,
-    autoplay: true,
-    autoplaySpeed: 3000,
+    lazyLoad: "ondemand" as const,
     adaptiveHeight: true,
     dotsClass: "slick-dots custom-dots", // Custom class for styling
   };
 
-  // Ensure that images are available and there's more than one image
-  if (!images || images.length <= 1) {
+  if (!images || images.length === 0) {
     return (
       <Typography variant="h6" component="div">
         No images to display
