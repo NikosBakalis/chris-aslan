@@ -3,7 +3,7 @@ import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import './Gallery.css';
-import { Box, Typography, Link } from '@mui/material';
+import { Box, Typography, Link, useMediaQuery } from '@mui/material';
 
 interface GalleryProps {
   images?: string[];
@@ -11,9 +11,15 @@ interface GalleryProps {
 }
 
 const Gallery: React.FC<GalleryProps> = ({ images, link }) => {
+  const prefersReducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
+  const hasMultipleImages = (images?.length ?? 0) > 1;
   const settings = {
-    dots: true,
-    infinite: (images?.length ?? 0) > 1,
+    dots: hasMultipleImages,
+    infinite: hasMultipleImages,
+    autoplay: hasMultipleImages && !prefersReducedMotion,
+    autoplaySpeed: 3000,
+    pauseOnHover: true,
+    pauseOnFocus: true,
     speed: 500,
     slidesToShow: 1,
     slidesToScroll: 1,
@@ -31,7 +37,13 @@ const Gallery: React.FC<GalleryProps> = ({ images, link }) => {
   }
 
   return (
-    <Box className="gallery" sx={{ width: 'auto', overflow: 'hidden', py: 2 }}>
+    <Box className="gallery" sx={{
+      width: 'auto',
+      px: 4,
+      pt: 2,
+      pb: 4,
+      '& .slick-prev::before, & .slick-next::before': { color: 'primary.main' },
+    }}>
       <Slider {...settings}>
         {images.map((image, index) => (
           <Box
