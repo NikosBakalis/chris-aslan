@@ -46,7 +46,7 @@ const Lectures: React.FC = () => {
         }}
       >
         <Typography 
-          variant="h2" 
+          variant="h2" component="h1"
           gutterBottom
           sx={{ 
             mb: 2, 
