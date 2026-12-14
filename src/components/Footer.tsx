@@ -1,6 +1,8 @@
 import React from 'react';
 import '../styles/footerStyles.css';
-import { Facebook, Instagram, Email } from '@mui/icons-material';
+import Facebook from '@mui/icons-material/Facebook';
+import Instagram from '@mui/icons-material/Instagram';
+import Email from '@mui/icons-material/Email';
 import { Box, Link, Typography, Container } from '@mui/material';
 
 const Footer: React.FC = () => {

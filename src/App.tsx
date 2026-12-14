@@ -16,8 +16,6 @@ import {
 } from '@mui/material/styles';
 
 const App: React.FC = () => {
-  const basename = process.env.PUBLIC_URL || ''; // This will set the basename to your repository name
-
   let theme = createTheme({
     palette: {
       primary: {
@@ -92,7 +90,7 @@ const App: React.FC = () => {
 
   return (
     <ThemeProvider theme={theme}>
-      <Router basename={basename}>
+      <Router basename={import.meta.env.BASE_URL}>
         <Header />
         <main>
           <Routes>
@@ -100,6 +98,7 @@ const App: React.FC = () => {
             <Route path="/books" element={<Books />} />
             <Route path="/lectures" element={<Lectures />} />
             <Route path="/tours" element={<Tours />} />
+            <Route path="*" element={<h1>Page not found</h1>} />
           </Routes>
         </main>
         <Footer />
