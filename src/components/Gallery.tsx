@@ -1,9 +1,9 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import './Gallery.css';
-import { Box, Typography, Link, useMediaQuery } from '@mui/material';
+import { Box, Button, Typography, Link, useMediaQuery } from '@mui/material';
 
 interface GalleryProps {
   images?: string[];
@@ -12,11 +12,23 @@ interface GalleryProps {
 
 const Gallery: React.FC<GalleryProps> = ({ images, link }) => {
   const prefersReducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
+  const slider = useRef<Slider>(null);
+  const [paused, setPaused] = useState(false);
   const hasMultipleImages = (images?.length ?? 0) > 1;
+  const canAutoplay = hasMultipleImages && !prefersReducedMotion;
+
+  useEffect(() => {
+    if (canAutoplay && !paused) {
+      slider.current?.slickPlay();
+    } else {
+      slider.current?.slickPause();
+    }
+  }, [canAutoplay, paused]);
+
   const settings = {
     dots: hasMultipleImages,
     infinite: hasMultipleImages,
-    autoplay: hasMultipleImages && !prefersReducedMotion,
+    autoplay: canAutoplay,
     autoplaySpeed: 3000,
     pauseOnHover: true,
     pauseOnFocus: true,
@@ -44,7 +56,12 @@ const Gallery: React.FC<GalleryProps> = ({ images, link }) => {
       pb: 4,
       '& .slick-prev::before, & .slick-next::before': { color: 'primary.main' },
     }}>
-      <Slider {...settings}>
+      {canAutoplay && (
+        <Button size="small" onClick={() => setPaused(value => !value)}>
+          {paused ? 'Play slideshow' : 'Pause slideshow'}
+        </Button>
+      )}
+      <Slider ref={slider} {...settings}>
         {images.map((image, index) => (
           <Box
             key={index}

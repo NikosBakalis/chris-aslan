@@ -64,7 +64,7 @@ const Tours: React.FC = () => {
   return (
     <Container maxWidth="lg">
       <Paper elevation={3} sx={{ padding: { xs: 3, md: 4 }, margin: '20px 0', borderRadius: 2 }}>
-        <Typography variant="h2" gutterBottom sx={{ mb: 3, fontWeight: 600, color: 'text.primary' }}>
+        <Typography variant="h2" component="h1" gutterBottom sx={{ mb: 3, fontWeight: 600, color: 'text.primary' }}>
           Tours
         </Typography>
         <Typography variant="body1" paragraph sx={{ mb: 4, lineHeight: 1.8, color: 'text.secondary' }}>
@@ -73,6 +73,50 @@ const Tours: React.FC = () => {
         
         <Divider sx={{ my: 4 }} />
         
+        <Typography variant="h3" gutterBottom sx={{ mt: 4, mb: 3, fontWeight: 600, color: 'primary.main' }}>
+          Upcoming Tours 2027
+        </Typography>
+        <Box sx={{ mb: 3 }}>
+          <Typography variant="h5" gutterBottom sx={{ mb: 1, fontWeight: 600, color: 'text.primary' }}>
+            April
+          </Typography>
+          <Typography variant="body1" sx={{ mb: 3 }}>
+            Turkmenistan, Uzbekistan and Tajikistan with Steppes Travel: Contact Jim Davies for enquiries: <Link href="mailto:jim@steppestravel.com" underline="hover" color="primary" sx={{ fontSize: '1rem' }}>jim@steppestravel.com</Link>
+          </Typography>
+        </Box>
+
+        <Box sx={{ mb: 3 }}>
+          <Typography variant="h5" gutterBottom sx={{ mb: 1, fontWeight: 600, color: 'text.primary' }}>
+            May
+          </Typography>
+          <Typography variant="body1" sx={{ mb: 3 }}>
+            Uzbekistan and Kyrgyzstan with ACE cultural tours. Contact Megan Lewis for enquiries: <Link href="mailto:sales@aceculturaltour.co.uk" underline="hover" color="primary" sx={{ fontSize: '1rem' }}>sales@aceculturaltour.co.uk</Link>
+          </Typography>
+        </Box>
+
+        <Box sx={{ mb: 3 }}>
+          <Typography variant="h5" gutterBottom sx={{ mb: 1, fontWeight: 600, color: 'text.primary' }}>
+            August/September
+          </Typography>
+          <Typography variant="body1" sx={{ mb: 3 }}>
+            <Link href="https://academytravel.com.au/eoi-the-five-stans-tour-august-2027" target="_blank" rel="noopener noreferrer" underline="hover" color="primary" sx={{ fontSize: '1rem' }}>
+              5-stan tour of Central Asia with Academy travel
+            </Link>
+          </Typography>
+        </Box>
+
+        <Box sx={{ mb: 3 }}>
+          <Typography variant="h5" gutterBottom sx={{ mb: 1, fontWeight: 600, color: 'text.primary' }}>
+            September/October
+          </Typography>
+          <Typography variant="body1" sx={{ mb: 3 }}>
+            <Link href="https://www.aahilyaholidays.com/tour/aa5e/footprints-of-mughal---a-journey-through-the-silk-route-with-chris-aslan-2027" target="_blank" rel="noopener noreferrer" underline="hover" color="primary" sx={{ fontSize: '1rem' }}>
+              Uzbekistan, Kyrgyzstan, China, Pakistan and India, with Aahilya Holidays
+            </Link>
+          </Typography>
+        </Box>
+        <Divider sx={{ my: 4 }} />
+
         <Typography variant="h3" gutterBottom sx={{ mt: 4, mb: 3, fontWeight: 600, color: 'primary.main' }}>
           Past Tours 2026
         </Typography>
@@ -133,50 +177,7 @@ const Tours: React.FC = () => {
 
         <Divider sx={{ my: 4 }} />
         
-        <Typography variant="h3" gutterBottom sx={{ mt: 4, mb: 3, fontWeight: 600, color: 'primary.main' }}>
-          Upcoming Tours 2027
-        </Typography>
-        <Box sx={{ mb: 3 }}>
-          <Typography variant="h5" gutterBottom sx={{ mb: 1, fontWeight: 600, color: 'text.primary' }}>
-            April
-          </Typography>
-          <Typography variant="body1" sx={{ mb: 3 }}>
-            Turkmenistan, Uzbekistan and Tajikistan with Steppes Travel: Contact Jim Davies for enquiries: <Link href="mailto:jim@steppestravel.com" underline="hover" color="primary" sx={{ fontSize: '1rem' }}>jim@steppestravel.com</Link>
-          </Typography>
-        </Box>
 
-        <Box sx={{ mb: 3 }}>
-          <Typography variant="h5" gutterBottom sx={{ mb: 1, fontWeight: 600, color: 'text.primary' }}>
-            May
-          </Typography>
-          <Typography variant="body1" sx={{ mb: 3 }}>
-            Uzbekistan and Kyrgyzstan with ACE cultural tours. Contact Megan Lewis for enquiries: <Link href="mailto:sales@aceculturaltour.co.uk" underline="hover" color="primary" sx={{ fontSize: '1rem' }}>sales@aceculturaltour.co.uk</Link>
-          </Typography>
-        </Box>
-
-        <Box sx={{ mb: 3 }}>
-          <Typography variant="h5" gutterBottom sx={{ mb: 1, fontWeight: 600, color: 'text.primary' }}>
-            August/September
-          </Typography>
-          <Typography variant="body1" sx={{ mb: 3 }}>
-            <Link href="https://academytravel.com.au/eoi-the-five-stans-tour-august-2027" target="_blank" rel="noopener noreferrer" underline="hover" color="primary" sx={{ fontSize: '1rem' }}>
-              5-stan tour of Central Asia with Academy travel
-            </Link>
-          </Typography>
-        </Box>
-
-        <Box sx={{ mb: 3 }}>
-          <Typography variant="h5" gutterBottom sx={{ mb: 1, fontWeight: 600, color: 'text.primary' }}>
-            September/October
-          </Typography>
-          <Typography variant="body1" sx={{ mb: 3 }}>
-            <Link href="https://www.aahilyaholidays.com/tour/aa5e/footprints-of-mughal---a-journey-through-the-silk-route-with-chris-aslan-2027" target="_blank" rel="noopener noreferrer" underline="hover" color="primary" sx={{ fontSize: '1rem' }}>
-              Uzbekistan, Kyrgyzstan, China, Pakistan and India, with Aahilya Holidays
-            </Link>
-          </Typography>
-        </Box>
-        <Divider sx={{ my: 4 }} />
-        
         <Box sx={{ mt: 4 }}>
           <Gallery images={images} />  {/* Gallery component to display images */}
         </Box>

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Box, Container, Grid, Typography, Dialog, Paper } from '@mui/material';
+import { Box, Button, Container, Grid, Typography, Dialog, Paper } from '@mui/material';
 import BookCard from '../components/BookCard';
 import Gallery from '../components/Gallery';
 import Interview from '../components/Interview';
@@ -353,7 +353,7 @@ const Books: React.FC = () => {
         }}
       >
         <Typography 
-          variant="h2" 
+          variant="h2" component="h1"
           gutterBottom
           sx={{ 
             mb: 4, 
@@ -364,16 +364,17 @@ const Books: React.FC = () => {
           Books
         </Typography>
         <Grid container spacing={3}>
-          {booksData.map((book, index) => (
-            <Grid item xs={12} sm={6} md={4} key={index} onClick={() => handleOpen(book)}>
-              <BookCard {...book} />
+          {booksData.map((book) => (
+            <Grid item xs={12} sm={6} md={4} key={book.id}>
+              <BookCard image={book.image} title={book.title} onOpen={() => handleOpen(book)} />
             </Grid>
           ))}
         </Grid>
         {selectedBook && (
           <Dialog 
             open={open} 
-            onClose={handleClose} 
+            onClose={handleClose}
+            aria-labelledby="book-dialog-title"
             fullWidth 
             maxWidth="lg" 
             sx={{ 
@@ -393,7 +394,8 @@ const Books: React.FC = () => {
               }}
             >
               <Typography 
-                variant="h3" 
+                id="book-dialog-title"
+                variant="h3" component="h2"
                 sx={{ 
                   fontWeight: 700,
                   textAlign: 'center',
@@ -401,10 +403,11 @@ const Books: React.FC = () => {
               >
                 {selectedBook.title}
               </Typography>
+              <Button color="inherit" onClick={handleClose}>Close</Button>
             </Box>
             <Box sx={{ maxHeight: 'calc(90vh - 100px)', overflow: 'auto' }}>
               {selectedBook.type === BookType.Gallery ? (
-                <Gallery images={selectedBook.gallery} link='http://www.acarpetridetokhiva.com' />
+                <Gallery images={selectedBook.gallery} link='https://carpetridetokhiva.wordpress.com/' />
               ) : selectedBook.type === BookType.Interview ? (
                 <Interview title={selectedBook.title} interviewQuestion={selectedBook.interviewQuestion} interviewAnswer={selectedBook.interviewAnswer} />
               ) : (

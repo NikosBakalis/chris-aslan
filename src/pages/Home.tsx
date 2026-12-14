@@ -33,7 +33,7 @@ const Home: React.FC = () => {
             }} 
           />
           <Typography 
-            variant="h2"
+            variant="h2" component="h1"
             sx={{
               fontWeight: 700,
               color: 'primary.main',

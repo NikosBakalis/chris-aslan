@@ -4,10 +4,10 @@ import { Card, CardActionArea, CardMedia, CardContent, Typography } from '@mui/m
 interface BookCardProps {
   image: string;
   title: string;
-  id: string;
+  onOpen: () => void;
 }
 
-const BookCard: React.FC<BookCardProps> = ({ image, title }) => {
+const BookCard: React.FC<BookCardProps> = ({ image, title, onOpen }) => {
   return (
     <Card
       sx={{
@@ -23,7 +23,7 @@ const BookCard: React.FC<BookCardProps> = ({ image, title }) => {
         overflow: 'hidden',
       }}
     >
-      <CardActionArea sx={{ flexGrow: 1, display: 'flex', flexDirection: 'column', alignItems: 'stretch' }}>
+      <CardActionArea onClick={onOpen} aria-label={title} sx={{ flexGrow: 1, display: 'flex', flexDirection: 'column', alignItems: 'stretch' }}>
         <CardMedia
           component="img"
           alt={title}
